@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Reserve a Seat</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Reserve Your Seat</h1>
+
+    <form action="/submit_reservation" method="POST">
+
+        <label>First Name:</label>
+        <input type="text" name="first_name" required>
+
+        <br><br>
+
+        <label>Last Name:</label>
+        <input type="text" name="last_name" required>
+
+        <br><br>
+
+        <label>Seat Row:</label>
+        <input type="number" name="seat_row" min="1" max="12" required>
+
+        <br><br>
+
+        <label>Seat Column:</label>
+
+        <select name="seat_column">
+        <option value="A">A</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+        <option value="D">D</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">
+            Reserve Seat
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/">
+        Return to Main Menu
+    </a>
+
+</body>
+
+</html>

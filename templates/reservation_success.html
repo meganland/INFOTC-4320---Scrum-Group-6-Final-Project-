@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reservation Complete</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Reservation Successful</h1>
+
+    <p>
+        Thank you,
+        {{ first_name }} {{ last_name }}
+    </p>
+
+    <p>
+        Seat:
+        Row {{ seat_row }}
+        Column {{ seat_column }}
+    </p>
+
+    <h2>
+        Reservation Code: {{ reservation_code }}
+    </h2>
+
+    <a href="/">
+        Return to Main Menu
+    </a>
+
+</body>
+</html>

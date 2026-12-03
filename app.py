@@ -107,6 +107,47 @@ def load_initial_data(default_admin_user="admin", default_admin_pass="admin123",
     db.session.commit()
 
 
+# --- Seating Chart & Pricing ---
+
+def get_cost_matrix():
+    return [[100, 75, 50, 100] for _ in range(12)]
+
+
+def get_seat_price(seat_row, seat_column):
+    prices = get_cost_matrix()
+    if not (0 <= seat_row < len(prices) and 0 <= seat_column < len(prices[0])):
+        raise ValueError("Choose a row from 1 to 12 and a column from A to D.")
+    return prices[seat_row][seat_column]
+
+
+def get_seating_report(reservations):
+    reserved_seats = {
+        (reservation.seatRow, reservation.seatColumn)
+        for reservation in reservations
+    }
+    seating_chart = []
+    total_sales = 0
+
+    for row, prices in enumerate(get_cost_matrix()):
+        seats = []
+        for column, index in COLUMN_MAP.items():
+            reserved = (row, index) in reserved_seats
+            price = prices[index]
+            seats.append({"column": column, "price": price, "reserved": reserved})
+            if reserved:
+                total_sales += price
+        seating_chart.append(seats)
+
+    return {"seating_chart": seating_chart, "total_sales": total_sales}
+
+
+def render_reservation_form(error=None):
+    report = get_seating_report(get_all_reservations())
+    return render_template(
+        "reserve_seat.html", seating_chart=report["seating_chart"], error=error
+    )
+
+
 # --- Routes ---
 
 @app.route("/")
@@ -116,7 +157,7 @@ def home():
 
 @app.route("/reserve")
 def reserve():
-    return render_template("reserve_seat.html")
+    return render_reservation_form()
 
 
 @app.route("/submit_reservation", methods=["POST"])
@@ -126,8 +167,19 @@ def submit_reservation():
     raw_row = request.form["seat_row"]
     raw_col = request.form["seat_column"]
 
-    seat_row = parse_seat_value(raw_row)
-    seat_column = parse_seat_value(raw_col, COLUMN_MAP)
+    # The form displays rows 1–12, but the starter database stores rows 0–11.
+    try:
+        seat_row = parse_seat_value(raw_row) - 1
+        seat_column = parse_seat_value(raw_col, COLUMN_MAP)
+        seat_price = get_seat_price(seat_row, seat_column)
+    except ValueError:
+        return render_reservation_form(
+            "Choose a row from 1 to 12 and a column from A to D."
+        ), 400
+
+    if is_seat_taken(seat_row, seat_column):
+        return render_reservation_form("That seat is already reserved."), 409
+
     reservation_code = generate_ticket_code()
 
     create_reservation(
@@ -144,6 +196,7 @@ def submit_reservation():
         last_name=last_name,
         seat_row=raw_row,
         seat_column=raw_col,
+        seat_price=seat_price,
         reservation_code=reservation_code,
     )
 

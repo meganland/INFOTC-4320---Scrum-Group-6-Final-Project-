@@ -12,6 +12,12 @@
 
     <h1>Reserve Your Seat</h1>
 
+    {% include "_seating_chart.html" %}
+
+    {% if error %}
+        <p role="alert">{{ error }}</p>
+    {% endif %}
+
     <form action="/submit_reservation" method="POST">
 
         <label>First Name:</label>

@@ -1,0 +1,24 @@
+<table class="seating-chart">
+    <caption>Bus Seating Chart</caption>
+    <thead>
+        <tr>
+            <th scope="col">Row</th>
+            {% for seat in seating_chart[0] %}
+                <th scope="col">{{ seat.column }}</th>
+            {% endfor %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for seats in seating_chart %}
+            <tr>
+                <th scope="row">{{ loop.index }}</th>
+                {% for seat in seats %}
+                    <td{% if seat.reserved %} class="reserved-seat"{% endif %}>
+                        {{ "Reserved" if seat.reserved else "Available" }}<br>
+                        ${{ seat.price }}
+                    </td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

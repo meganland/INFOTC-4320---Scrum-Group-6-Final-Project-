@@ -18,3 +18,23 @@ input,
 select {
     padding: 5px;
 }
+.seating-chart {
+    border-collapse: collapse;
+    margin-bottom: 1.25rem;
+}
+
+.seating-chart caption {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.seating-chart th,
+.seating-chart td {
+    border: 1px solid #aaa;
+    padding: 0.4rem;
+    text-align: center;
+}
+
+.seating-chart .reserved-seat {
+    background-color: #e2e2e2;
+}

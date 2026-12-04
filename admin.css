@@ -1,0 +1,16 @@
+.reservation-list {
+    border-collapse: collapse;
+    margin-bottom: 1.25rem;
+}
+
+.reservation-list th,
+.reservation-list td {
+    border: 1px solid #aaa;
+    padding: 0.4rem;
+    text-align: left;
+}
+
+.reservation-list button {
+    margin-top: 0;
+    padding: 5px 10px;
+}

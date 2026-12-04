@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='admin.css') }}">
+</head>
+
+<body>
+
+    <h1>Admin Dashboard</h1>
+
+    <p>Logged in as <strong>{{ admin_user }}</strong></p>
+
+    {% if message %}
+        <p role="status">{{ message }}</p>
+    {% endif %}
+
+    {% include "_admin_seating_report.html" %}
+
+    <h2>Reservations</h2>
+
+    {% if reservations %}
+        <table class="reservation-list">
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Seat</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Reservation Code</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in reservations %}
+                    <tr>
+                        <td>{{ r.name }}</td>
+                        <td>Row {{ r.row }} Column {{ r.column }}</td>
+                        <td>${{ r.price }}</td>
+                        <td>{{ r.code }}</td>
+                        <td>
+                            <form action="/admin/delete/{{ r.id }}" method="POST"
+                                  onsubmit="return confirm('Delete this reservation?');">
+                                <button type="submit">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No reservations yet.</p>
+    {% endif %}
+
+    <br>
+
+    <a href="/admin/logout">
+        Log Out
+    </a>
+
+    <br><br>
+
+    <a href="/">
+        Return to Main Menu
+    </a>
+
+</body>
+
+</html>
